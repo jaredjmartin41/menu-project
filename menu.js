@@ -9,7 +9,7 @@ window.MENU = {
     { "emoji": "🥞", "name": "Pancakes" },
     { "emoji": "🥪", "name": "Grilled cheese" },
     { "emoji": "🍜", "name": "Pasta" },
-    { "emoji": "img/mac and cheese.png", "name": "Mac and Cheese" },
+    { "image": "img/mac and cheese.png", "name": "Mac and Cheese" },
     { "emoji": "🥗", "name": "Salad" },
     { "emoji": "🍪", "name": "Cookies" },
     { "emoji": "🍦", "name": "Ice cream" },
