@@ -302,6 +302,7 @@ textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
   // Server that receives orders. For self-hosted ntfy, change this to your URL
   // and add an Authorization header to the fetch in confirmOrder().
   const NTFY_BASE = "https://ntfy.sh";
+  const TOPIC = "11407414543116735";
 
   const $ = (id) => document.getElementById(id);
   const store = {
@@ -444,7 +445,7 @@ textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
   async function confirmOrder() {
     if (!current || sent) return;
 
-    const topic = store.get("topic");
+    const topic = TOPIC || store.get("topic");
     if (!topic) {
       setStatus("This app isn’t linked to your notifications yet. Open the setup link you were given, then try again.", true);
       return;
