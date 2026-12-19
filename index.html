@@ -460,16 +460,17 @@ textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
     try {
-      const res = await fetch(NTFY_BASE, {
+      // Publish to the topic URL. Title, priority and tags go in the query string,
+      // so the request has no custom headers and the browser sends it without a preflight.
+      const params = new URLSearchParams({
+        title: `Order ${orderNo}: ${[current.emoji, current.name].filter(Boolean).join(" ")}`,
+        priority: "4",
+        tags: "fork_and_knife",
+      });
+      const res = await fetch(`${NTFY_BASE}/${encodeURIComponent(topic)}?${params}`, {
         method: "POST",
         signal: controller.signal,
-        body: JSON.stringify({
-          topic,
-          title: `Order ${orderNo}: ${[current.emoji, current.name].filter(Boolean).join(" ")}`,
-          message: text || "No note",
-          priority: 4,
-          tags: ["fork_and_knife"],
-        }),
+        body: text || "No note",
       });
       if (!res.ok) {
         let detail = "";
