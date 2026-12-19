@@ -471,7 +471,11 @@ textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
           tags: ["fork_and_knife"],
         }),
       });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok) {
+        let detail = "";
+        try { detail = (await res.json()).error || ""; } catch { /* no readable body */ }
+        throw new Error("HTTP " + res.status + (detail ? ": " + detail : ""));
+      }
 
       store.set("orders", String(orderNo));
       sent = true;
@@ -481,10 +485,14 @@ textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
       againBtn.hidden = false;
       againBtn.focus({ preventScroll: true });
       setStatus("Your order is in.");
-    } catch {
+    } catch (err) {
+      console.error("Order failed:", err);
+      const reason = err.name === "AbortError" ? "timed out"
+        : /^HTTP/.test(err.message) ? err.message
+        : "request blocked or offline";
       confirmBtn.disabled = false;
       confirmBtn.textContent = "Confirm order";
-      setStatus("Couldn’t send the order. Check your connection and try again.", true);
+      setStatus(`Couldn’t send the order (${reason}). Check your connection and try again.`, true);
     } finally {
       clearTimeout(timer);
     }
